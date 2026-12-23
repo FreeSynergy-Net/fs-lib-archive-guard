@@ -12,7 +12,7 @@ mod policy;
 mod refusal;
 mod rules;
 
-pub use guard::{check, read_entry};
+pub use guard::{check, entry_names, read_entry};
 pub use limits::{
     DEFAULT_ENTRIES, DEFAULT_RATIO, DEFAULT_UNPACKED, HARD_ENTRIES, HARD_RATIO, HARD_UNPACKED,
     Limits,

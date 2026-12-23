@@ -4,7 +4,7 @@
 
 mod support;
 
-use fs_lib_archive_guard::{Limits, Refusal, check, read_entry};
+use fs_lib_archive_guard::{Limits, Refusal, check, entry_names, read_entry};
 use support::{POLICY, zip_of};
 
 fn limits() -> Limits {
@@ -91,4 +91,11 @@ fn every_word_has_a_code_with_the_family_in_front() {
     assert_eq!(Refusal::BombRatio.code("odf"), "odf-bomb-ratio");
     assert_eq!(Refusal::Zip64.code("docx"), "docx-zip64");
     assert!(Refusal::TooManyEntries.is_bound() && !Refusal::NotZip.is_bound());
+}
+
+#[test]
+fn the_names_of_all_entries_come_in_the_order_of_the_central_directory() {
+    let data = zip_of(&[("b", b"1", false), ("a/c", b"2", true)]);
+    assert_eq!(entry_names(&data).unwrap(), ["b", "a/c"]);
+    assert_eq!(entry_names(b"no zip").unwrap_err(), Refusal::NotZip);
 }

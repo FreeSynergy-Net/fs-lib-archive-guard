@@ -168,3 +168,18 @@ pub fn read_entry(data: &[u8], name: &str, max: u64) -> Result<Vec<u8>, Refusal>
     }
     Ok(bytes)
 }
+
+/// The names of all entries of a container that [`check`] has passed, in the order of the central directory.
+///
+/// # Errors
+/// [`Refusal::NotZip`] when the bytes are no zip container.
+pub fn entry_names(data: &[u8]) -> Result<Vec<String>, Refusal> {
+    let mut zip = ZipArchive::new(Cursor::new(data)).map_err(|_| Refusal::NotZip)?;
+    (0..zip.len())
+        .map(|index| {
+            zip.by_index_raw(index)
+                .map(|entry| entry.name().to_owned())
+                .map_err(|_| Refusal::NotZip)
+        })
+        .collect()
+}
