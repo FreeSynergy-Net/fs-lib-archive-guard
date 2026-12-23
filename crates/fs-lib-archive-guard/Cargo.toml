@@ -1,0 +1,20 @@
+[package]
+name = "fs-lib-archive-guard"
+description = "The guard of a zip container: every bound is checked before a format package hands a byte to its converter (entry count, names, ratio, real sizes counted while inflating, no zip64, no encryption, no nested archive, no document type in XML parts)"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[dependencies]
+# Reads the central directory and inflates one entry at a time; nothing is unpacked to disk.
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
